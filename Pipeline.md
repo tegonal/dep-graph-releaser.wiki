@@ -2,7 +2,7 @@ This page shall give you an overview of what you can do with the pipeline.
 Also have a look at [[Menu Bar|Menu Bar]] which gives a short description for each button in the menu bar.
 
 # Analyse
-The focus of the analysis and thus the resulting pipeline is not (yet) put on project analysis as such (e.g. report unresolved dependencies, vulnerabilities, usage of different versions etc.). However, we detect cycles (which are problematic for releasing) and warn about them. And to a certain extend you can use it to analyse dependencies between project and to get an overview over your project landscape. Following the resulting pipeline taken from the [online example](https://loewenfels.github.io/dep-graph-releaser/index.html#./release.json)
+The focus of the analysis and thus the resulting pipeline is not (yet) put on project analysis as such (e.g. report unresolved dependencies, vulnerabilities, usage of different versions etc.). However, we detect cycles (which are problematic for releasing) and warn about them. And to a certain extent you can use it to analyse dependencies between project and to get an overview over your project landscape. Following the resulting pipeline taken from the [online example](https://loewenfels.github.io/dep-graph-releaser/index.html#./release.json)
 
 ![pipeline](https://loewenfels.github.io/dep-graph-releaser/pipeline.png "generated pipeline")
 
