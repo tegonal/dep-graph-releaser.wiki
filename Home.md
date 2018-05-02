@@ -15,3 +15,4 @@ You can also merely use it to get an HTML which represents a pipeline showing yo
 The following pages shall help you setting up dep-graph-releaser in your environment.
 - [[Local Usage|Local Usage]]
 - [[Jenkins Server|Jenkins Server]]
+- [[Known Limitations|Known Limitations]]
