@@ -11,6 +11,8 @@ A simple example: having project `A -> B -> C` we want to automate the following
 It will start of with supporting only maven projects and requires Jenkins integration.
 
 You can also merely use it to get an HTML which represents a pipeline showing you, how you would need to release the projects manually. It generates kind of a bottom up dependency graph, or in other words a dependents graph.
+**Visit** the [online example](https://loewenfels.github.io/dep-graph-releaser/#./release.json) to get a first impression.
+
 
 The following pages shall help you setting up dep-graph-releaser in your environment.
 - [[Local Usage|Local Usage]]
