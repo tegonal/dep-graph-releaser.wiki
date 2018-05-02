@@ -16,3 +16,6 @@ The following pages shall help you setting up dep-graph-releaser in your environ
 - [[Local Usage|Local Usage]]
 - [[Jenkins Server|Jenkins Server]]
 - [[Known Limitations|Known Limitations]]
+
+# License
+Dependent Graph Releaser is published under [Apache 2.0](http://opensource.org/licenses/Apache2.0). 
