@@ -28,3 +28,5 @@ You can try it out the example yourself right now, without any setup 😃
 Visit: [https://loewenfels.github.io/dep-graph-releaser/#./release.json](https://loewenfels.github.io/dep-graph-releaser/#./release.json) and click on the _Explore Release Order_ button.
 
 Specify a publishJob url is as simple as adding `&publishJob=URL` to the current url and replace URL with the url to the Jenkins jobs responsible to publish modified release.json (see [[Jenkins Server|Jenkins Server]] for furhter details). In case something is not setup properly, then you will see an error message in the middle. If everything worked, then you will see the pipeline again and if you are logged in, you will see the green protection shield as in the image above.
+
+Have a look at [[Pipeline|Pipeline]] for more information about the feature of the pipeline.
