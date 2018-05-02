@@ -10,7 +10,7 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
    2. `mkdir dep-graph-releaser`
 3. Copy the extracted resources to JENKINS_HOME/userContent/dep-graph-releaser
    1. Visit http(s)://JENKINS_URL/userContent/dep-graph-releaser/pipeline.html
-   2. Most probably you will only see `Loading...` and nothing happens. That is due 
+   2. Most probably you will only see `Loading...` and nothing happens. That is due to
       [security measurements](https://wiki.jenkins.io/display/JENKINS/Configuring+Content+Security+Policy), see next step
 4. If Loading failed in the previous step (which is the default behaviour) 
    then you need to modify the following system property: `hudson.model.DirectoryBrowserSupport.CSP`
