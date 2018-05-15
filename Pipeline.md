@@ -42,7 +42,7 @@ In such a case we recommend that use the pipeline as release plan and release on
 The pipeline as such is way more efficient and triggers commands as soon as a dependency is released.
 As an example, updating the dependency _dgr-3-b_ in the project drg-1 is done as soon as dgr-3 is released and does not wait until dgr-2 is released.
 
-As side notice, we used the _Explore Release Order_ button to generate this view and played around with `window['dep-graph-releaser-gui'].failAfter` which lets you fail a command by will :wink: in the simulation.
+As side notice, we used the _Explore Release Order_ button to generate this view and played around with `window['dep-graph-releaser-gui'].failAfterSteps` which lets you fail a command by will :wink: in the simulation.
   
 
 
