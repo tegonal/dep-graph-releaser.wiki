@@ -35,11 +35,121 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
    In case you are using the cors filter plugin, then it looks as follows (where you need to replace jenkinsUrl with your URL):  
    ![cors filter plugin settings](https://loewenfels.github.io/dep-graph-releaser/cors_filter_plugin_settings.png)
    
-6. Create a job which runs MainKt with command `json`
+6. Create a job which runs Main with command `json`
     - an example will follow using maven. 
       In short, you can use the [jenkins.pom](https://github.com/loewenfels/dep-graph-releaser/tree/master/dep-graph-releaser-runner/src/jenkins.pom)
       if you use mvn (to retrieve dependencies).
     - if you want to run MainKt directly then you can use the [zip](https://dl.bintray.com/loewenfels/oss/ch/loewenfels/dep-graph-releaser-runner/) (chose version and then *.zip)
       containing all necessary libraries as well as a `.bat`
+  
+Following an excerpt of the pipeline script we are using: 
+```kotlin
+stage('fetch pom-runner') {
+    def jenkinsPom = 'jenkins.pom'
+    sh "rm $jenkinsPom 2> /dev/null || true"
+    sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
+}
+
+stage('analyse') {
+    def mvnHome = tool 'maven-3.5'
+    sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@json" +
+        " -DgId=${groupId.trim()}" +
+        " -DaId=${artifactId}" +
+        " -Ddir=./" +
+        " -Djson=./release-${BUILD_NUMBER}.json" +
+        " -DupdateDependencyJob=dgr-updater" +
+        " -DremoteRegex=\".*\"" +
+        " -DremoteJob=dgr-remote-releaser" +
+        " -DdryRunJob=dgr-dry-run" +
+        " -DregexParams=\".*#branch.name=master\"" +
+        " -DdisableRegex=\"${params.disableReleaseFor}\"" +
+        " -DjobMapping=\""+
+            "ch.loewenfels:loepa-pom=loepa-parent|" +
+            "com.jaxlion:jaxlion-login-modules=jaxlion-login-module|" +
+            "ch.loewenfels.depgraph:dgr-1=apnoea-test-1|" +
+            "ch.loewenfels.depgraph:dgr-2=apnoea-test-2|" +
+            "ch.loewenfels.depgraph:dgr-3=apnoea-test-3|" +
+            "ch.loewenfels.depgraph:dgr-4=apnoea-test-4|" +
+            "ch.loewenfels.depgraph:dgr-5=apnoea-test-5" +
+        "\""
+}
+
+stage('link') {
+    archiveArtifacts artifacts: fileName, fingerprint: true
+    def url = getPipelineUrl(host, fileName)
+    //images which can be used https://github.com/jenkinsci/jenkins/tree/master/war/src/main/webapp/images/16x16
+    manager.addBadge("text.gif", "Pipeline", url)
+    //images which can be used https://github.com/jenkinsci/jenkins/blob/master/war/src/main/webapp/images/48x48
+    manager.createSummary("document.gif").appendText("<h2><a href=\"$url\">Pipeline</a></h2>", false, false, false, "blue")
+}
+
+stage('cleanup') {
+    sh "rm $fileName"
+}
+```
+
 7. Set up a job which publishes modified release.json
-8. Set up a job which runs MainKt with command `remote`
+Following an excerpt of our jenkins pipeline script
+```kotlin
+def fileName = (params.fileName ?: "release-${BUILD_NUMBER}") + ".json"
+
+node('dgr') {
+    def host = "http://${getJenkinsMaster()}"
+    
+    stage('archive') {
+        writeFile file: fileName, text: params.json, encoding: "UTF-8"
+        archiveArtifacts artifacts: fileName, fingerprint: true
+        def url = getPipelineUrl(host, fileName)
+        //images which can be used https://github.com/jenkinsci/jenkins/tree/master/war/src/main/webapp/images/16x16
+        manager.addBadge("text.gif", "Pipeline", url)
+        //images which can be used https://github.com/jenkinsci/jenkins/blob/master/war/src/main/webapp/images/48x48
+        manager.createSummary("document.gif").appendText("<h2><a href=\"$url\">Pipeline</a></h2>", false, false, false, "blue")
+    }
+
+    withEnv(["json="]) { //hack so that we do not pass all arguments to linux (which would be too long)
+        stage('cleanup') {
+            sh "rm $fileName"
+        }
+    }
+}
+
+String getJenkinsMaster() {
+    return env.BUILD_URL.split('/')[2].split(':')[0]
+}
+
+String getPipelineUrl(String host, String fileName) {
+    return "$host/userContent/dep-graph-releaser/index.html#../../job/${JOB_NAME}/${BUILD_NUMBER}/artifact/$fileName&publishJob=job/dgr-publisher"
+}
+```
+
+8. Set up a job which runs Main with command `remoteRelease`
+Following an excerpt of our jenkins pipeline script
+```
+node('dgr') {
+    stage('fetch pom-runner') {
+        def host = "http://${getJenkinsMaster()}"
+        def jenkinsPom = 'jenkins.pom'
+        sh "rm $jenkinsPom 2> /dev/null || true"
+        sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
+    }
+    
+    stage('trigger') {
+        def mvnHome = tool 'maven-3.5'
+        withCredentials([usernamePassword(credentialsId: 'dgpUserOnBuildsystem', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+            sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@remoteRelease" +
+                " -DjenkinsBaseUrl=https://buildsystem.loewenfels.ch/jenkins/" +
+                " -DjenkinsUsername=$USERNAME" +
+                " -DjenkinsPassword=$PASSWORD" +
+                " -DmaxTriggerTries=3" +
+                " -DpollExecutionEverySecond=1" +
+                " -DmaxWaitForExecutionInSeconds=10" +
+                " -DpollReleaseEverySecond=5" +
+                " -DmaxReleaseTimeInSeconds=${10*60}" +
+                " -Dparameters=${params.parameters}" +
+                " -DjobName=${params.jobName}" +
+                " -DreleaseVersion=${params.releaseVersion}" +
+                " -DnextDevVersion=${params.nextDevVersion}"
+        }
+    }
+}
+```
