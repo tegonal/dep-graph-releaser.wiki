@@ -5,6 +5,7 @@ Dependent Graph Releaser does currently not support (pull requests are more than
 - version managed in a property which itself refers to a property: `<properties><a>${b}</a><b>1.0.0</b></properties>`.
 - version which is partly static and partly a property: `<version>1.0.0-${BUILD_NUMBER}</version>`.
 - version managed in a property which is defined elsewhere and there it is not used in a dependency.
+- groupId or artifactId which are built up by properties
 - dependencies only defined in profiles (not yet tested, might be that it already works).
 - simple regex replacement is used to update dependencies: if you have files containing malformed xml in comments, then updating dependencies might be erroneous.
 - disabling a submodule does not work with the `-disableRegex` option, you have to disable the multi-module instead
