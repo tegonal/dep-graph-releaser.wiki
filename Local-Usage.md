@@ -16,7 +16,7 @@ Thus, if you add another project to the `repos` folder and want to rerun the tas
 
 You need to start a local server if you want to have a look at `index.html`. This is necessary since the `index.html` wants to include a javascript file and your browser forbids that to protect you from XSS attacks.  
 You can use `gr server` to start a lightweight local server serving `index.html` and other resources. <br/>
-Navigate to [http://localhost:8085/#./release.json](http://localhost:8085/#./release.json) or adjust `#./release.json` in case your release.json is at another place.
+Navigate to [http://localhost:8085/index.html#./release.json](http://localhost:8085/index.html#./release.json) or adjust `#./release.json` in case your release.json is at another place.
 
 The pipeline looks similar to the following (needless to say with your projects and not with this dummy projects) except that almost all buttons are disabled.
 
