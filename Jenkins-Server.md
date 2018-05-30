@@ -34,7 +34,12 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
    - exposes `Location` header so that we get the queued item id when we trigger a build.       
    In case you are using the cors filter plugin, then it looks as follows (where you need to replace jenkinsUrl with your URL):  
    ![cors filter plugin settings](https://loewenfels.github.io/dep-graph-releaser/cors_filter_plugin_settings.png)
-   
+   Following the values so that you can copy & paste them:
+     - Access-Control-Allow-Methods: GET, HEAD, OPTIONS, POST, PUT
+     - Access-Control-Allow-Headers: Jenkins-Crumb, Origin, Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization
+     - Access-Control-Expose-Headers: Location
+     - Access-Control-Max-Age: 999
+
 6. Create a job which runs Main with command `json`
     - an example will follow using maven. 
       In short, you can use the [jenkins.pom](https://github.com/loewenfels/dep-graph-releaser/tree/master/dep-graph-releaser-runner/src/jenkins.pom)
