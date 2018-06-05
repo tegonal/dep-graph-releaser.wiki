@@ -123,39 +123,7 @@ String getPipelineUrl(String host, String fileName) {
 }
 ```
 
-8. Set up a job which runs Main with command `remoteRelease`
-Following an excerpt of our jenkins pipeline script
-```
-node('dgr') {
-    stage('fetch pom-runner') {
-        def host = "http://${getJenkinsMaster()}"
-        def jenkinsPom = 'jenkins.pom'
-        sh "rm $jenkinsPom 2> /dev/null || true"
-        sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
-    }
-    
-    stage('trigger') {
-        def mvnHome = tool 'maven-3.5'
-        withCredentials([usernamePassword(credentialsId: 'dgpUserOnBuildsystem', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
-            sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@remoteRelease" +
-                " -DjenkinsBaseUrl=https://buildsystem.loewenfels.ch/jenkins/" +
-                " -DjenkinsUsername=$USERNAME" +
-                " -DjenkinsPassword=$PASSWORD" +
-                " -DmaxTriggerTries=3" +
-                " -DpollExecutionEverySecond=1" +
-                " -DmaxWaitForExecutionInSeconds=10" +
-                " -DpollReleaseEverySecond=5" +
-                " -DmaxReleaseTimeInSeconds=${10*60}" +
-                " -Dparameters=${params.parameters}" +
-                " -DjobName=${params.jobName}" +
-                " -DreleaseVersion=${params.releaseVersion}" +
-                " -DnextDevVersion=${params.nextDevVersion}"
-        }
-    }
-}
-```
-
-9. Set up a job which performs the dry run
+8. Set up a job which performs the dry run
 Following an excerpt of our jenkins pipeline script
 ```
 
