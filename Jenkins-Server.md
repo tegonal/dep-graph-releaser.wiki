@@ -41,11 +41,7 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
      - Access-Control-Max-Age: 999
 
 6. Create a job which runs Main with command `json`
-    - an example will follow using maven. 
-      In short, you can use the [jenkins.pom](https://github.com/loewenfels/dep-graph-releaser/tree/master/dep-graph-releaser-runner/src/jenkins.pom)
-      if you use mvn (to retrieve dependencies).
-    - if you want to run MainKt directly then you can use the [zip](https://dl.bintray.com/loewenfels/oss/ch/loewenfels/dep-graph-releaser-runner/) (chose version and then *.zip)
-      containing all necessary libraries as well as a `.bat`
+You can either use the `jenkins.pom` to trigger Main (with the advantage that maven deals with dependency resolution/caching etc.) or you can the distribution [zip](https://dl.bintray.com/loewenfels/oss/ch/loewenfels/dep-graph-releaser-runner/) (chose version and then *.zip) which contains all necessary libraries as well as a `.bat` and an `.sh` file.
   
 Following an excerpt of the pipeline script we are using: 
 ```kotlin
@@ -156,5 +152,103 @@ node('dgr') {
                 " -DnextDevVersion=${params.nextDevVersion}"
         }
     }
+}
+```
+
+9. Set up a job which performs the dry run
+Following an excerpt of our jenkins pipeline script
+```
+
+def workspace = "${WORKSPACE.substring(0, WORKSPACE.lastIndexOf('/'))}/$JOB_NAME-workspace"
+def m2 = "$workspace/.m2"
+
+stage('initialise workspace') {
+	mkDirIfNotExist(workspace)
+	mkDirIfNotExist(m2)
+}
+
+dir("$workspace/${params.releaseId}") {
+	def repo = determineRepo(params.pathToProject)
+	def repoExists = fileExists("./$repo")
+		
+	stage('checkout') {
+		if (params.skipCheckout) {
+			def repoPath = "$workspace/${params.releaseId}/$repo"
+			if (!fileExists(repoPath)) {
+				error "skipCheckout was checked but repo does not exist: $repoPath"
+			}
+			echo "skipping checkout because skipCheckout was checked"
+		} else {
+			sh "rm -r ./$repo 2> /dev/null || true"
+			checkoutRepo(repo)
+			sh "git -C \"./${params.pathToProject}\" reset --hard origin/master"
+		}
+	}
+	
+	stage('fetch pom-runner') {
+		def jenkinsPom = 'jenkins.pom'
+		//remove if if you want to retrieve a newer version of dep-graph-releaser for an existing release process
+		if (!fileExists("./$jenkinsPom")) {
+			def host = "http://${getJenkinsMaster()}"
+			sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
+		} else {
+			echo "$jenkinsPom already exists, most probably already retrieved earlier."   
+		}
+	}
+	
+	dir("./${params.pathToProject}") {
+		def mvnHome = tool 'maven-3.5'
+		
+		stage('update') {
+			doIfCommandIs("update") {
+				sh "ls -la $m2/../"
+				sh "'$mvnHome/bin/mvn' -f=$workspace/${params.releaseId}/jenkins.pom exec:java@update" + 
+				" -Dpom=./pom.xml" +
+				" -DgId=${params.groupId}" +
+				" -DaId=${params.artifactId}" +
+				" -DnewVersion=${params.newVersion}" +
+				" -Dmaven.repo.local=$m2"
+			}
+		}
+		
+		stage('release') {
+			doIfCommandIs("release") {
+				env.JAVA_HOME="${tool 'jdk8'}"
+				env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
+				sh "ls -la $m2/../"
+				sh "'$mvnHome/bin/mvn' versions:set -DnewVersion=${params.releaseVersion} -Dmaven.repo.local=$m2"
+				sh "ls -la $m2/../"
+				sh "'$mvnHome/bin/mvn' clean install" +
+					" -Dmaven.repo.local=$m2" +
+					" -Dmaven.javadoc.skip=true" +
+					" -Djavax.xml.accessExternalSchema=all"
+			}
+		}
+	}
+}
+
+def doIfCommandIs(String command, Closure action) {
+    if(params.command == command) {
+        action()
+    } else {
+        echo "skipping $command, command != $command but ${params.command}"  
+    }
+}
+
+def mkDirIfNotExist(String dir) {
+    if (!fileExists(dir)) {
+        sh "mkdir $dir"
+    } else {
+        echo "dir $dir already exists"
+    }
+}
+
+String determineRepo(String pathToProject) {
+    def firstSlash = pathToProject.indexOf('/')
+    def prefix = pathToProject.substring(0, firstSlash)
+    def name = pathToProject.size() > firstSlash + 1 
+        ? pathToProject.substring(firstSlash + 1, pathToProject.indexOf('/', firstSlash + 1))
+        : ""
+    return "$prefix/$name"
 }
 ```
