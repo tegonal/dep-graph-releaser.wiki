@@ -59,8 +59,7 @@ stage('analyse') {
         " -Ddir=./" +
         " -Djson=./release-${BUILD_NUMBER}.json" +
         " -DupdateDependencyJob=dgr-updater" +
-        " -DremoteRegex=\".*\"" +
-        " -DremoteJob=dgr-remote-releaser" +
+        " -DremoteRegex=\"^$#none\"" +
         " -DdryRunJob=dgr-dry-run" +
         " -DregexParams=\".*#branch.name=master\"" +
         " -DdisableRegex=\"${params.disableReleaseFor}\"" +
