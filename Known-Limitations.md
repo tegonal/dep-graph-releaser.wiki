@@ -8,6 +8,3 @@ Dependent Graph Releaser does currently not support (pull requests are more than
 - dependencies only defined in profiles (not yet tested, might be that it already works).
 - simple regex replacement is used to update dependencies: if you have files containing malformed xml in comments, then updating dependencies might be erroneous.
 - disabling a submodule does not work with the `-disableRegex` option, you have to disable the multi-module instead
-- the remote releaser extracts the build number from the job's overview page (HTML) in case the job is queued before we get the chance to retrieve the queued item id
-  -> in such a case the newest run is considered to be the triggered one. 
-  This might be wrong and a job might fail or succeeded accordingly. We would have to check parameters to be sure we picked the right build number but we do not do that at the moment.
