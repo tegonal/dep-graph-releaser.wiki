@@ -51,27 +51,31 @@ stage('fetch pom-runner') {
     sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
 }
 
+			
 stage('analyse') {
-    def mvnHome = tool 'maven-3.5'
-    sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@json" +
-        " -DgId=${groupId.trim()}" +
-        " -DaId=${artifactId}" +
-        " -Ddir=./" +
-        " -Djson=./release-${BUILD_NUMBER}.json" +
-        " -DupdateDependencyJob=dgr-updater" +
-        " -DremoteRegex=\"^$#none\"" +
-        " -DdryRunJob=dgr-dry-run" +
-        " -DregexParams=\".*#branch.name=master\"" +
-        " -DdisableRegex=\"${params.disableReleaseFor}\"" +
-        " -DjobMapping=\""+
-            "ch.loewenfels:loepa-pom=loepa-parent|" +
-            "com.jaxlion:jaxlion-login-modules=jaxlion-login-module|" +
-            "ch.loewenfels.depgraph:dgr-1=apnoea-test-1|" +
-            "ch.loewenfels.depgraph:dgr-2=apnoea-test-2|" +
-            "ch.loewenfels.depgraph:dgr-3=apnoea-test-3|" +
-            "ch.loewenfels.depgraph:dgr-4=apnoea-test-4|" +
-            "ch.loewenfels.depgraph:dgr-5=apnoea-test-5" +
-        "\""
+	def mvnHome = tool 'maven-3.5'
+	sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@json" +
+		" -DgId=${groupId.trim()}" +
+		" -DaId=${artifactId}" +
+		" -Ddir=./" +
+		" -Djson=./release-${BUILD_NUMBER}.json" +
+		" -DupdateDependencyJob=dgr-updater" +
+		" -DdryRunJob=dgr-dry-run" +
+		" -DremoteRegex=\".*#https://buildsystem.loewenfels.ch/jenkins\"" +
+		" -DrelativePathExcludeProjectsRegex=\"[^/]+/[^/]+/.+\"" +
+		" -DrelativePathToGitRepoRegex=\"^(.*)/\\\$\"" +
+		" -DrelativePathToGitRepoReplacement=\"ssh://gerrit.loewenfels.ch:29418/\\\$1\"" +
+		" -DregexParams=\".*#branch.name=master\"" +
+		" -DdisableRegex=\"${params.disableReleaseFor}\"" +
+		" -DjobMapping=\""+
+			"ch.loewenfels:loepa-pom=loepa-parent|" +
+			"com.jaxlion:jaxlion-login-modules=jaxlion-login-module|" +
+			"ch.loewenfels.depgraph:dgr-1=apnoea-test-1|" +
+			"ch.loewenfels.depgraph:dgr-2=apnoea-test-2|" +
+			"ch.loewenfels.depgraph:dgr-3=apnoea-test-3|" +
+			"ch.loewenfels.depgraph:dgr-4=apnoea-test-4|" +
+			"ch.loewenfels.depgraph:dgr-5=apnoea-test-5" +
+		"\""
 }
 
 stage('link') {
