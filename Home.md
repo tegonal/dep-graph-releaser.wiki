@@ -19,5 +19,7 @@ The following pages shall help you setting up dep-graph-releaser in your environ
 - [[Jenkins Server|Jenkins Server]]
 - [[Known Limitations|Known Limitations]]
 
+Have a look at [[Pipeline|Pipeline]] and [[Menu Bar|Menu Bar]] to get to know the functionalities dep-graph-releaser provides.
+
 # License
 Dependent Graph Releaser is published under [Apache 2.0](http://opensource.org/licenses/Apache2.0). 
