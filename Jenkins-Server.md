@@ -45,6 +45,8 @@ You can either use the `jenkins.pom` to trigger Main (with the advantage that ma
   
 Following an excerpt of the pipeline script we are using: 
 ```kotlin
+def host = "https://${getJenkinsMaster()}"
+
 stage('fetch pom-runner') {
     def jenkinsPom = 'jenkins.pom'
     sh "rm $jenkinsPom 2> /dev/null || true"
@@ -79,7 +81,7 @@ stage('analyse') {
 
 stage('link') {
     archiveArtifacts artifacts: fileName, fingerprint: true
-    def url = getPipelineUrl(getJenkinsMaster(), fileName)
+    def url = getPipelineUrl(host, fileName)
     //images which can be used https://github.com/jenkinsci/jenkins/tree/master/war/src/main/webapp/images/16x16
     manager.addBadge("text.gif", "Pipeline", url)
     //images which can be used https://github.com/jenkinsci/jenkins/blob/master/war/src/main/webapp/images/48x48
@@ -91,8 +93,7 @@ stage('cleanup') {
 }
 
 String getJenkinsMaster() {
-    def parts = env.BUILD_URL.split('/')
-    return parts[0]+"//"+parts[2]
+    return env.BUILD_URL.split('/')[2]
 }
 
 String getPipelineUrl(String host, String fileName) {
@@ -106,7 +107,7 @@ Following an excerpt of our jenkins pipeline script
 def fileName = (params.fileName ?: "release-${BUILD_NUMBER}") + ".json"
 
 node('dgr') {
-    def host = getJenkinsMaster()
+    def host = "https://${getJenkinsMaster()}"
     
     stage('archive') {
         writeFile file: fileName, text: params.json, encoding: "UTF-8"
@@ -126,8 +127,7 @@ node('dgr') {
 }
 
 String getJenkinsMaster() {
-    def parts = env.BUILD_URL.split('/')
-    return parts[0]+"//"+parts[2]
+    return env.BUILD_URL.split('/')[2]
 }
 
 String getPipelineUrl(String host, String fileName) {
