@@ -19,6 +19,20 @@ You can make a job fail on purpose if you want. Open up the Developer Console (F
 `window['dep-graph-releaser-gui'].failAfterStep=5` and hit Enter. The 5th command which is triggered will now fail.
 You have further options which you can explore by using `window['dep-graph-releaser-gui'].options()`. For instance, you can turn the simulation into a step by step process by setting `window['dep-graph-releaser-gui'].stepWise=true`.
 
+# Tools
+Opens up the toolbox which contains further functionality.
+
+## Download Eclipse Psf-File
+Generates an eclipse psf file with projects involved in the release plan excluding submodules (it is assumed they are in the same repository as their multi-module projects) and excluding explicitly excluded projects. Excluding a project explicitly is done via the config value `relativePathExcludeProjectsRegex`. A project is excluded if the regex matches the `relativePath` of a project. For instance: `[^/]+/[^/]+/.+` excludes project which reside an a sub sub folder (e.g. a/b/c)
+
+There are two further config values which are used in the generation process: `relativePathToGitRepoRegex` and `relativePathToGitRepoReplacement`. The regex is matched against the `relativePath` of the project and the replacement can then be used to transform the relative path into a git repository url. For instance, if the regex is defined as `^(.*)/$` and the replacement as `https://github.com/$1` then a relative path such as `a/b/` is turned into `https://github.com/a/b`
+
+## Git Clone Commands
+Clicking on this button will open up a dialog which shows a list of git clone commands which you can use to clone all involved projects. Which projects are excluded and how the git repository urls are generated is explained above under [Download Eclipse Psf-File](#download-eclipse-psf-file).
+
+## List Dependent Projects
+Clicking on this button will open up a dialog which shows a list of dependent projects. The root project, submodules and explicitly excluded projects are not shown in the list (explaination about exclusion is given above under [Download Eclipse Psf-File](#download-eclipse-psf-file)).
+
 # Settings
 Opens the settings where you can configure different things such as the `releaseId` or the `commitPrefix`.
 
