@@ -7,4 +7,6 @@ Dependent Graph Releaser does currently not support (pull requests are more than
 - groupId or artifactId which are built up by properties: `<artifactId>myLib${myLib.major}</artifactId>`
 - dependencies only defined in profiles (not yet tested, might be that it already works).
 - simple regex replacement is used to update dependencies: if you have files containing malformed xml in comments, then updating dependencies might be erroneous.
-- disabling a submodule does not work with the `-disableRegex` option, you have to disable the multi-module instead
+- disabling a submodule does not work with the `-disableRegex` option, you have to disable the multi-module instead.
+- Tested primarily in Chrome, partially in Firefox and both only on Windows (IE most probably does not work).
+- does not work for plugin dependencies
