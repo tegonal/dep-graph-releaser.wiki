@@ -158,6 +158,9 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
 								sh 'git config user.name "buildsystem"'
 								sh 'git add pom.xml'
 								sh "git commit -m \"${params.commitPrefix} update ${params.groupId}:${params.artifactId} to ${params.newVersion}\""
+								// one way to deal with regular pushes which hinder us from pushing
+								//sh 'git fetch origin master' // get latest changes (in case someone pushed since we checked out)
+                            //sh 'git rebase origin/master' // might be that the code does no longer compile. We don't check that again, it compiled before and we blame the one who pushed in the meantime :P
 								sh "git push origin HEAD:master"
 							}
 						} finally {
