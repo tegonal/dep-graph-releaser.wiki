@@ -107,7 +107,84 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
         return "$host/userContent/dep-graph-releaser/index.html#../../job/${JOB_NAME}/${BUILD_NUMBER}/artifact/$fileName&publishJob=job/dgr-publisher"
     }
     ```
-7. Set up a job which publishes modified release.json
+7. Set up a job which runs Main with command `update`
+
+    Following an excerpt of our jenkins pipeline script
+    ```kotlin
+    node('dgr') {
+		def host = "https://${getJenkinsMaster()}"
+		
+		dir(params.releaseId) {
+			stage('checkout') {
+				def repo = determineRepo(params.pathToProject)
+				checkoutRepo(repo)
+			}
+			
+			stage('fetch pom-runner') {
+				def jenkinsPom = 'jenkins.pom'
+				sh "rm $jenkinsPom 2> /dev/null || true"
+				sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom --no-check-certificate"
+			}
+			
+			dir("./${params.pathToProject}") {
+		   
+				stage('update') {
+					//in case we have previously committed something and were not able to push
+					sh "git reset --hard origin/master"
+					def mvnHome = tool 'maven-3.5'
+					sh "'$mvnHome/bin/mvn' -f=${WORKSPACE}/${params.releaseId}/jenkins.pom exec:java@update" + 
+						" -Dpom=./pom.xml" +
+						" -DgId=${params.groupId}" +
+						" -DaId=${params.artifactId}" +
+						" -DnewVersion=${params.newVersion}"
+				}
+				
+				stage('test-compile') {
+					def mvnHome = tool 'maven-3.5'
+					env.JAVA_HOME="${tool 'jdk8'}"
+					env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
+					sh "'$mvnHome/bin/mvn' clean test-compile " +
+						" -Dmaven.javadoc.skip=true" +
+						" -Djavax.xml.accessExternalSchema=all"
+				}
+				
+				stage('commit') {
+					withCredentials([sshUserPrivateKey(credentialsId: 'xxx', keyFileVariable: 'GIT_SSH_KEY')]) {
+						try {
+							sh 'echo ssh -i $GIT_SSH_KEY -l git \\"\\$@\\" > use_ssh.sh'
+							sh 'chmod +x use_ssh.sh'
+							withEnv(["GIT_SSH=${WORKSPACE}/${params.releaseId}/${params.pathToProject}use_ssh.sh", 'GIT_SSH_VARIANT=ssh']) {
+								sh 'git config user.email "buildsystem@loewenfels.ch"'
+								sh 'git config user.name "buildsystem"'
+								sh 'git add pom.xml'
+								sh "git commit -m \"${params.commitPrefix} update ${params.groupId}:${params.artifactId} to ${params.newVersion}\""
+								sh "git push origin HEAD:master"
+							}
+						} finally {
+							sh 'rm use_ssh.sh'
+						}
+					}
+				}
+			}
+		}
+	}
+
+	String getJenkinsMaster() {
+		return env.BUILD_URL.split('/')[2]
+	}
+
+	String determineRepo(String pathToProject) {
+		def firstSlash = pathToProject.indexOf('/')
+		def prefix = pathToProject.substring(0, firstSlash)
+		def name = pathToProject.size() > firstSlash + 1 
+			? pathToProject.substring(firstSlash + 1, pathToProject.indexOf('/', firstSlash + 1))
+			: ""
+		return "$prefix/$name"
+	}
+    ```
+
+
+8. Set up a job which publishes modified release.json
 
     Following an excerpt of our jenkins pipeline script
     ```kotlin
@@ -142,7 +219,7 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
     }
     ```
     
-8. Set up a job which performs the dry run
+9. Set up a job which performs the dry run
 
     Following an excerpt of our jenkins pipeline script
     ```
