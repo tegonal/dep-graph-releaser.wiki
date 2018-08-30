@@ -14,7 +14,8 @@ You can either use the `jenkins.pom` (part of the ...-resources.jar => see [[Jen
 or you can use the distribution [zip](https://dl.bintray.com/loewenfels/oss/ch/loewenfels/dep-graph-releaser-runner/) (chose version and then *.zip) which contains all necessary libraries as well as a `.bat` and an `.sh` file (see [[Commands|Commands#console]])
 
 <hr/>      
-Following an excerpt of the pipeline script we are using
+Following an excerpt of the pipeline script we are using (notice that we assume it is running on a linux machine).
+
 ```kotlin
 if ("$groupId:$artifactId" ==~ params.disableReleaseFor) {
    error "You have to adjust the parameter disableReleaseFor ==> currently it would disable the root project as well which does not make sense." +
