@@ -28,4 +28,11 @@ The following subsections show the necessary steps for each method.
 3. have a look into the jenkins.pom to see the available commands and what arguments they expect. In contrast to using [gradle](#gradle) or run dep-graph-releaser directly from [console](#console) you have to provide optional parameters as well
 
 # List of commands
-As described in the [Set Up](#set-up) section you can use the `man` command to get a list of available commands, the documentation is there and is not repeated here on purpose.
+As described in the [Set Up](#set-up) section you can use the `man` command to get a list of available commands, the documentation is there and is not repeated here on purpose - alternatively you can look into the source code directly. Following the links of the commands:
+- [dependents](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/DependentProjects.kt)
+- [html](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Html.kt)
+- [json](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Json.kt)
+- [releasable](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/PrintReleasableProjects.kt)
+- [update](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/UpdateDependency.kt)
+
+and of course the [man](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Man.kt) command as such.
