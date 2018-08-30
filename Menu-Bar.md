@@ -20,7 +20,7 @@ You can make a job fail on purpose if you want. Open up the Developer Console (F
 You have further options which you can explore by using `window['dep-graph-releaser-gui'].options()`. For instance, you can turn the simulation into a step by step process by setting `window['dep-graph-releaser-gui'].stepWise=true`.
 
 # Tools
-Opens up the toolbox which contains further functionality.
+Opens up the toolbox which contains further functionality as described in the following subsections.
 
 ## Download Eclipse Psf-File
 Generates an eclipse psf file with projects involved in the release plan excluding submodules (it is assumed they are in the same repository as their multi-module projects) and excluding explicitly excluded projects. Excluding a project explicitly is done via the config value `relativePathExcludeProjectsRegex`. A project is excluded if the regex matches the `relativePath` of a project. For instance: `[^/]+/[^/]+/.+` excludes project which reside an a sub sub folder (e.g. a/b/c)
