@@ -34,6 +34,6 @@ Clicking on this button will open up a dialog which shows a list of git clone co
 Clicking on this button will open up a dialog which shows a list of dependent projects. The root project, submodules and explicitly excluded projects are not shown in the list (explaination about exclusion is given above under [Download Eclipse Psf-File](#download-eclipse-psf-file)).
 
 # Settings
-Opens the settings where you can configure different things such as the `releaseId` or the `commitPrefix`.
+Opens the settings where you can configure different things such as the `commitPrefix` or the `regexParams`.
 
 
