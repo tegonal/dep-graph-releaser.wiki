@@ -6,7 +6,7 @@
 4. create a link to the corresponding pipeline
 <hr/>
 
-Following an excerpt of our jenkins pipeline script
+Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine).
 
 ```kotlin
 def fileName = (params.fileName ?: "release-${BUILD_NUMBER}") + ".json"
