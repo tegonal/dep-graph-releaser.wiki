@@ -6,6 +6,9 @@
 4. create a link to the corresponding pipeline
 <hr/>
 
+ℹ️ dep-graph-releaser does not come with a jenkins plugin which specifies the job. We could do that and a contribution is welcome. Yet, copying the template below and being able to customise if necessary is also appealing.
+<hr/>
+
 Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine).
 
 ```kotlin
