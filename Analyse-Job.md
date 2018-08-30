@@ -9,11 +9,9 @@
 ℹ️ dep-graph-releaser does not come with a jenkins plugin which specifies the job. The reason for this is that the circumstances and the context is most likely very specific and differs in detail per use case. Hence we would need to provide a job which is so flexible and complex but most likely would still not be complete. Due to this reasons we provide a template which shall be adopted to ones needs.
 <hr/>
 
-You can either use the `jenkins.pom` (part of the ...-resources.jar => see [[Jenkins Server|Jenkins Server]]) to trigger Main with command `json`(with the advantage that maven deals with dependency resolution/caching etc.) 
-
-or you can use the distribution [zip](https://dl.bintray.com/loewenfels/oss/ch/loewenfels/dep-graph-releaser-runner/) (chose version and then *.zip) which contains all necessary libraries as well as a `.bat` and an `.sh` file (see [[Commands|Commands#console]])
-
-<hr/>      
+It is up to you how you call `Main` with command `json`, see [[Commands|Commands]] for different possibilities. The following example uses the [[jenkins.pom|Commands#maven]]. Yet we do not have to extract it from the jar as explained on the [[Commands page|Commands#maven]] since we already did that during the set up of the [[Jenkins Server|Jenkins Server]].
+<hr/>    
+  
 Following an excerpt of the pipeline script we are using (notice that we assume it is running on a linux machine).
 
 ```kotlin
