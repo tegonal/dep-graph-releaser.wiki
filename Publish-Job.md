@@ -1,7 +1,7 @@
-*Purpose*: publish a release plan (a release.json) - serves as storage API
+*Purpose*: publish a modified release plan (a release.json) - serves as storage API
 
 *How*: 
-1. define parameter to pass the modified release.json
+1. define job with parameter `json` to which dep-graph-releaser can pass a modified release plan
 3. publish the release.json
 4. create a link to the corresponding pipeline
 <hr/>
