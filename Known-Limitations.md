@@ -8,4 +8,5 @@ Dependent Graph Releaser does currently not support (pull requests are more than
 - disabling a submodule does not work with the `-disableRegex` option, you have to disable the multi-module instead.
 - tested primarily in Chrome, partially in Firefox and both only on Windows (IE most probably does not work).
 - does not work for plugin dependencies
-- recovery from ongoing processes is implemented except the edge case that: if a job is triggered and you navigate away (or the browser crashes) before we had the chance to save the new state (queueing) then we won't recover properly. Yet, most likely a re-trigger of the job will fail and a user can mark manually that the job was already successful beforehand.
+- recovery from ongoing processes is implemented except the edge case that: if a job is triggered and you navigate away (or the browser crashes) before we had the chance to save the new state (queueing) then we will not recover properly. Yet, most likely a re-trigger of the job will fail and a user can mark manually that the job was already successful beforehand. Thus we recognise the limitation but do not see it as bothering
+- multibranch pipelines are not (yet) supported (please open a feature request if you need it) and the [[Update Job|Update Job] pushes back to master.
