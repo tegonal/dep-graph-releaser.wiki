@@ -2,8 +2,10 @@
 
 *How*: 
 1. provide the project to release (e.g. checkout) unless `params.skipCheckout` is true
-2. update or release the project (depending on passed argument for parameter `command`)
-4. create a link to the corresponding pipeline using the published release plan
+2. depending on passed argument for parameter `command`
+    1. update a dependency for the project calling `Main` with the command `update` (or use another mechanism to update the dependency)
+    2. release the project calling `mvn install` on the project
+3. create a link to the corresponding pipeline using the published release plan
 
 *Details*
 
@@ -11,8 +13,13 @@ The idea is to simulate a release by installing the root artifact into a local r
 
 *Restrictions*
 
-In order that this works, we need to make sure that the dry-run job runs always on the same node (otherwise we install in different local repositories).
+In order that this works, we need to make sure that the dry-run job runs always on the same node -- otherwise we install in different local repositories and will not find a previously released artifact.
+<hr/>
 
+It is up to you how you call `Main` with command `update`, see [[Commands|Commands]] for different possibilities. The following example uses the [[jenkins.pom|Commands#maven]]. Yet we do not have to extract it from the jar as explained on the [[Commands page|Commands#maven]] since we already did that during the set up of the [[Jenkins Server|Jenkins Server]].
+<hr/>
+
+ℹ️ dep-graph-releaser does not come with a jenkins plugin which specifies the job. The reason for this is that the circumstances and the context is most likely very specific and differs in detail per use case. Hence we would need to provide a job which is so flexible and complex but most likely would still not be complete. Due to this reasons we provide a template which shall be adopted to ones needs instead.
 <hr/>
 
 Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine)
@@ -62,11 +69,11 @@ dir("$workspace/${params.releaseId}") {
             doIfCommandIs("update") {
                 sh "ls -la $m2/../"
                 sh "'$mvnHome/bin/mvn' -f=$workspace/${params.releaseId}/jenkins.pom exec:java@update" + 
-                " -Dpom=./pom.xml" +
-                " -DgId=${params.groupId}" +
-                " -DaId=${params.artifactId}" +
-                " -DnewVersion=${params.newVersion}" +
-                " -Dmaven.repo.local=$m2"
+                   " -Dpom=./pom.xml" +
+                   " -DgId=${params.groupId}" +
+                   " -DaId=${params.artifactId}" +
+                   " -DnewVersion=${params.newVersion}" +
+                   " -Dmaven.repo.local=$m2"
             }
         }
         
@@ -78,9 +85,7 @@ dir("$workspace/${params.releaseId}") {
                 sh "'$mvnHome/bin/mvn' versions:set -DnewVersion=${params.releaseVersion} -Dmaven.repo.local=$m2"
                 sh "ls -la $m2/../"
                 sh "'$mvnHome/bin/mvn' clean install" +
-                    " -Dmaven.repo.local=$m2" +
-                    " -Dmaven.javadoc.skip=true" +
-                    " -Djavax.xml.accessExternalSchema=all"
+                    " -Dmaven.repo.local=$m2"
             }
         }
     }
