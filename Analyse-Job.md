@@ -10,6 +10,7 @@
 <hr/>
 
 It is up to you how you call `Main` with command `json`, see [[Commands|Commands]] for different possibilities. The following example uses the [[jenkins.pom|Commands#maven]]. Yet we do not have to extract it from the jar as explained on the [[Commands page|Commands#maven]] since we already did that during the set up of the [[Jenkins Server|Jenkins Server]].
+See [Json command](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Json.kt) for detailed information regarding parameters.
 <hr/>    
   
 Following an excerpt of the pipeline script we are using (notice that we assume it is running on a linux machine).
@@ -42,11 +43,13 @@ stage('analyse') {
 		" -Djson=./release-${BUILD_NUMBER}.json" +
 		" -DupdateDependencyJob=dgr-updater" +
 		" -DdryRunJob=dgr-dry-run" +
-		" -DremoteRegex=\"(?!ch\.loewenfels:test).*#https://buildsystem.loewenfels.ch/jenkins\"" + //all jobs but the project with identifier ch.loewenfels:test are released on a remote jenkins instance
+		" -DremoteRegex=\"(?!ch\\.loewenfels:test).*#https://buildsystem.loewenfels.ch/jenkins\"" + //all jobs but the project with identifier ch.loewenfels:test are released on a remote jenkins instance
 		" -DrelativePathExcludeProjectsRegex=\"[^/]+/[^/]+/.+\"" +
 		" -DrelativePathToGitRepoRegex=\"^(.*)/\\\$\"" +
 		" -DrelativePathToGitRepoReplacement=\"ssh://repoDomain/\\\$1\"" +
-		" -DregexParams=\".*#branch.name=master\"" + //param is passed to all projects
+		" -DregexParams=\".*#branch.name=master" + //param `branch.name` is passed to all projects
+                        "\\ncom.example:.*#release=true" + //param `release` is only passed for projects with groupId com.example
+                    "\"" + 
 		" -DdisableRegex=\"${params.disableReleaseFor}\"" + 
 		" -DjobMapping=\""+
 			"ch.loewenfels:loepa-pom=loepa-parent|" +
@@ -56,7 +59,10 @@ stage('analyse') {
 			"ch.loewenfels.depgraph:dgr-3=apnoea-test-3|" +
 			"ch.loewenfels.depgraph:dgr-4=apnoea-test-4|" +
 			"ch.loewenfels.depgraph:dgr-5=apnoea-test-5" +
-		"\""
+		    "\"" +
+                " -buildWithParamJobs=\"com.example:.*#maven#releaseVersion;nextDevVersion;additionalParams"+
+                        "\\ncom.example.test:.*#query#relVersion;devVersion" + //multiple regex are separated by \\n (which will be shown as newline on the GUI)
+                    "\""
 }
 
 stage('link') {
