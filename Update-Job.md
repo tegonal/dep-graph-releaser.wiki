@@ -100,7 +100,7 @@ def checkoutRepo(repo) {
             ], 
             submoduleCfg: [], 
             userRemoteConfigs: [
-                [credentialsId: 'xxx-yyy', name: 'origin', refspec: '+refs/heads/master:refs/remotes/origin/master', url: "ssh://user@yourRepo/$repo"]
+                [credentialsId: 'xxx-yyy', name: 'origin', refspec: '+refs/heads/master:refs/remotes/origin/master', url: "ssh://gitUser@yourRepo/$repo"]
             ]
         ]
     )
