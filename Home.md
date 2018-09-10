@@ -22,4 +22,4 @@ The following pages shall help you setting up dep-graph-releaser in your environ
 Have a look at [[Pipeline|Pipeline]] and [[Menu Bar|Menu Bar]] to get to know the functionalities dep-graph-releaser provides.
 
 # License
-Dependent Graph Releaser is published under [Apache 2.0](http://opensource.org/licenses/Apache2.0). 
+Dependent Graph Releaser is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12).
