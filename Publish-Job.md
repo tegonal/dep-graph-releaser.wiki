@@ -12,6 +12,12 @@
 Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine).
 
 ```kotlin
+properties([parameters([
+	text(name: 'json', description: 'the content of the release.json file to publish'),
+	string(name: 'fileName', description: 'The name under which the release-file shall be published without extension. E.g. <code style="color:#666">release-2</code>.You can leave it empty in which case <code style="color:#666">release-${BUILD_NUMBER}</code> will be used'),
+])])
+
+currentBuild.displayName = "#${BUILD_NUMBER} ${params.fileName}"
 def fileName = (params.fileName ?: "release-${BUILD_NUMBER}") + ".json"
 
 node('dgr') {
