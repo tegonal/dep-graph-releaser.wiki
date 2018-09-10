@@ -24,69 +24,99 @@ It is up to you how you call `Main` with command `update`, see [[Commands|Comman
 
 Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine)
 
-```kotlin    
-def workspace = "${WORKSPACE.substring(0, WORKSPACE.lastIndexOf('/'))}/$JOB_NAME-workspace"
-def m2 = "$workspace/.m2"
+```kotlin
+properties([parameters([
+	choice(name: 'command', choices: ['update', 'release'], description: 'we either perform a release or update a dependency'),
+	string(name: 'pathToProject', description: 'The path to the project, e.g. nil/elm-transformer<br/>'),
+	booleanParam(name: 'skipCheckout', defaultValue: true, description: 'Skips checkout of the project if checked. Otherwise it makes a checkout and a hard-reset afterwards'),
+	string(name: 'releaseId', description: 'Identifies the dry-run process as a whole'),
+	string(name: 'groupId', description: 'The maven groupId of the dependency - only used for the command update'),
+	string(name: 'artifactId', description: 'The maven artifactId of the dependency - only used for the command update'),
+	string(name: 'newVersion', description: 'The new version of the dependency - only used for the command update'),
+])])
 
-stage('initialise workspace') {
-    mkDirIfNotExist(workspace)
-    mkDirIfNotExist(m2)
-}
 
-dir("$workspace/${params.releaseId}") {
-    def repo = determineRepo(params.pathToProject)
-    def repoExists = fileExists("./$repo")
-        
-    stage('checkout') {
-        if (params.skipCheckout) {
-            def repoPath = "$workspace/${params.releaseId}/$repo"
-            if (!fileExists(repoPath)) {
-                error "skipCheckout was checked but repo does not exist: $repoPath"
-            }
-            echo "skipping checkout because skipCheckout was checked"
-        } else {
-            sh "rm -r ./$repo 2> /dev/null || true"
-            checkoutRepo(repo)
-            sh "git -C \"./${params.pathToProject}\" reset --hard origin/master"
-        }
+def addition = params.command == "update" ? ", ${params.artifactId}" : "${params.releaseVersion}"
+currentBuild.displayName = "${BUILD_NUMBER} ${params.command} ${params.pathToProject} $addition"
+
+node('aSingleNodeShouldAllRunOnTheSameNode') {
+    def workspace = "${WORKSPACE.substring(0, WORKSPACE.lastIndexOf('/'))}/$JOB_NAME-workspace"
+    def m2 = "$workspace/.m2"
+
+    stage('initialise workspace') {
+        mkDirIfNotExist(workspace)
+        mkDirIfNotExist(m2)
     }
     
-    stage('fetch pom-runner') {
-        def jenkinsPom = 'jenkins.pom'
-        //remove if if you want to retrieve a newer version of dep-graph-releaser for an existing release process
-        if (!fileExists("./$jenkinsPom")) {
-            def host = "http://${getJenkinsMaster()}"
-            sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
-        } else {
-            echo "$jenkinsPom already exists, most probably already retrieved earlier."   
-        }
-    }
-    
-    dir("./${params.pathToProject}") {
-        def mvnHome = tool 'maven-3.5'
-        
-        stage('update') {
-            doIfCommandIs("update") {
-                sh "ls -la $m2/../"
-                sh "'$mvnHome/bin/mvn' -f=$workspace/${params.releaseId}/jenkins.pom exec:java@update" + 
-                   " -Dpom=./pom.xml" +
-                   " -DgId=${params.groupId}" +
-                   " -DaId=${params.artifactId}" +
-                   " -DnewVersion=${params.newVersion}" +
-                   " -Dmaven.repo.local=$m2"
+    dir("$workspace/${params.releaseId}") {
+        def repo = determineRepo(params.pathToProject)
+        def repoExists = fileExists("./$repo")
+            
+        stage('checkout') {
+            if (params.skipCheckout) {
+                def repoPath = "$workspace/${params.releaseId}/$repo"
+                if (!fileExists(repoPath)) {
+                    error "skipCheckout was checked but repo does not exist: $repoPath"
+                }
+                echo "skipping checkout because skipCheckout was checked"
+            } else {
+                sh "rm -r ./$repo 2> /dev/null || true"
+                checkoutRepo(repo)
+                sh "git -C \"./${params.pathToProject}\" reset --hard origin/master"
             }
         }
         
-        stage('release') {
-            doIfCommandIs("release") {
-                env.JAVA_HOME="${tool 'jdk8'}"
-                env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
-                sh "ls -la $m2/../"
-                sh "'$mvnHome/bin/mvn' versions:set -DnewVersion=${params.releaseVersion} -Dmaven.repo.local=$m2"
-                sh "ls -la $m2/../"
-                sh "'$mvnHome/bin/mvn' clean install" +
+        stage('fetch pom-runner') {
+            def jenkinsPom = 'jenkins.pom'
+            //remove if if you want to retrieve a newer version of dep-graph-releaser for an existing release process
+            if (!fileExists("./$jenkinsPom")) {
+                def host = "http://${getJenkinsMaster()}"
+                sh "wget $host/userContent/dep-graph-releaser/$jenkinsPom"
+            } else {
+                echo "$jenkinsPom already exists, most probably already retrieved earlier."   
+            }
+        }
+        
+        dir("./${params.pathToProject}") {
+            def mvnHome = tool 'maven-3.5'
+            
+            stage('update') {
+                doIfCommandIs("update") {
+                    sh "ls -la $m2/../"
+                    sh "'$mvnHome/bin/mvn' -f=$workspace/${params.releaseId}/jenkins.pom exec:java@update" + 
+                    " -Dpom=./pom.xml" +
+                    " -DgId=${params.groupId}" +
+                    " -DaId=${params.artifactId}" +
+                    " -DnewVersion=${params.newVersion}" +
                     " -Dmaven.repo.local=$m2"
+                    
+                    env.JAVA_HOME="${tool 'jdk8'}"
+                    env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
+                    sh "'$mvnHome/bin/mvn' clean test-compile " +
+                        " -Dmaven.repo.local=$m2"
+                }
             }
+            
+            stage('release') {
+                doIfCommandIs("release") {
+                    env.JAVA_HOME="${tool 'jdk8'}"
+                    env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
+                    sh "ls -la $m2/../"
+                    sh "'$mvnHome/bin/mvn' versions:set -DnewVersion=${params.releaseVersion} -Dmaven.repo.local=$m2"
+                    sh "ls -la $m2/../"
+                    sh "'$mvnHome/bin/mvn' clean install" +
+                        " -Dmaven.repo.local=$m2"
+                }
+            }
+        }
+    }
+    
+    stage('cleanup') {
+        dir(workspace) {
+            //remove folders which are older than 5 days
+            sh "find * -maxdepth 0 -mtime +5 -exec rm -r {} \\; || true"
+            sh "find .m2/ch/loewenfels* -maxdepth 5 -type d -mtime +5 -exec rm -r {} \\; || true"
+            sh "find .m2/com/jaxlion* -maxdepth 5 -type d -mtime +5 -exec rm -r {} \\; || true"
         }
     }
 }
@@ -97,6 +127,30 @@ def doIfCommandIs(String command, Closure action) {
     } else {
         echo "skipping $command, command != $command but ${params.command}"  
     }
+}
+
+def getJenkinsMaster() {
+    return env.BUILD_URL.split('/')[2].split(':')[0]
+}
+
+def checkoutRepo(repo) {
+    checkout(
+        changelog: false, 
+        poll: false, 
+        scm: [$class: 'GitSCM', 
+            branches: [[name: 'refs/heads/master']], 
+            browser: [$class: 'GitBlitRepositoryBrowser', projectName: repo, repoUrl: 'https://yourRepo'],
+            doGenerateSubmoduleConfigurations: false, 
+            extensions: [
+                [$class: 'CloneOption', depth: 0, honorRefspec: true, noTags: true, reference: '', shallow: true], 
+                [$class: 'RelativeTargetDirectory', relativeTargetDir: repo]
+            ], 
+            submoduleCfg: [], 
+            userRemoteConfigs: [
+                [credentialsId: 'xxx-yyy', name: 'origin', refspec: '+refs/heads/master:refs/remotes/origin/master', url: "ssh://buildsystem@yourRepo/$repo"]
+            ]
+        ]
+    )
 }
 
 def mkDirIfNotExist(String dir) {
