@@ -12,6 +12,17 @@
 
 Following an excerpt of our jenkins pipeline script (notice that we assume it is running on a linux machine)
 ```kotlin
+properties([parameters([
+	string(name: 'pathToProject', description: 'The path to the project, e.g. nil/elm-transformer<br/>'),
+	string(name: 'groupId', description: 'The maven groupId of the dependency - only used for the command update'),
+	string(name: 'artifactId', description: 'The maven artifactId of the dependency - only used for the command update'),
+	string(name: 'newVersion', description: 'The new version of the dependency - only used for the command update'),
+	string(name: 'commitPrefix', defaultValue: '[DGR]', description: 'Prefix for the resulting git commit, you might want to prefix it with a <code>DEV-..</code> => <code>DEV-12345 [DGR]</code>'),
+	string(name: 'releaseId', description: 'Creates a folder based on this releaseId and checks out all projects to this folder. Use the same id for the same release process (will spare some disc space, we don\'t checkout the same project multiple times on the same node).'),
+])])
+
+currentBuild.displayName = "${BUILD_NUMBER} ${params.pathToProject}, ${params.artifactId}:${params.newVersion}"
+
 node('dgr') {
     def host = "https://${getJenkinsMaster()}"
     
@@ -73,6 +84,26 @@ node('dgr') {
 
 String getJenkinsMaster() {
     return env.BUILD_URL.split('/')[2]
+}
+
+def checkoutRepo(repo) {
+    checkout(
+        changelog: false, 
+        poll: false, 
+        scm: [$class: 'GitSCM', 
+            branches: [[name: 'refs/heads/master']], 
+            browser: [$class: 'GitBlitRepositoryBrowser', projectName: repo, repoUrl: 'https://yourRepo'],
+            doGenerateSubmoduleConfigurations: false, 
+            extensions: [
+                [$class: 'CloneOption', depth: 0, honorRefspec: true, noTags: true, reference: '', shallow: true], 
+                [$class: 'RelativeTargetDirectory', relativeTargetDir: repo]
+            ], 
+            submoduleCfg: [], 
+            userRemoteConfigs: [
+                [credentialsId: 'xxx-yyy', name: 'origin', refspec: '+refs/heads/master:refs/remotes/origin/master', url: "ssh://user@yourRepo/$repo"]
+            ]
+        ]
+    )
 }
 
 String determineRepo(String pathToProject) {
