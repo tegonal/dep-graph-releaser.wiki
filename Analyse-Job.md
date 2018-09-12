@@ -58,6 +58,17 @@ node('dgr') {
     			
     stage('analyse') {
     	def mvnHome = tool 'maven-3.5'
+        
+        def jobMapping = /\
+                ch.loewenfels:loepa-pom=lib-loepa-parent
+                com.jaxlion:jaxlion-login-modules=jaxlion-login-module
+                ch.loewenfels.depgraph:dgr-1=apnoea-test-1
+                ch.loewenfels.depgraph:dgr-2=apnoea-test-2
+                ch.loewenfels.depgraph:dgr-3=apnoea-test-3
+                ch.loewenfels.depgraph:dgr-4=apnoea-test-4
+                ch.loewenfels.depgraph:dgr-5=apnoea-test-5/
+                .stripIndent().replace('\n', '\\n') 
+
     	sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@json" +
     		" -DgId=$groupId" +
     		" -DaId=$artifactId" +
@@ -73,15 +84,7 @@ node('dgr') {
                             "\\ncom.example:.*#release=true" + //param `release` is only passed for projects with groupId com.example
                         "\"" + 
     		" -DdisableRegex=\"${params.disableReleaseFor}\"" + 
-    		" -DjobMapping=\""+
-    			"ch.loewenfels:loepa-pom=loepa-parent|" +
-    			"com.jaxlion:jaxlion-login-modules=jaxlion-login-module|" +
-    			"ch.loewenfels.depgraph:dgr-1=apnoea-test-1|" +
-    			"ch.loewenfels.depgraph:dgr-2=apnoea-test-2|" +
-    			"ch.loewenfels.depgraph:dgr-3=apnoea-test-3|" +
-    			"ch.loewenfels.depgraph:dgr-4=apnoea-test-4|" +
-    			"ch.loewenfels.depgraph:dgr-5=apnoea-test-5" +
-    		    "\"" +
+    		" -DjobMapping=\"$jobMapping\"" +
             " -buildWithParamJobs=\"com.example:.*#maven#releaseVersion;nextDevVersion;additionalParams"+
                 "\\ncom.example.test:.*#query#relVersion;devVersion" + //multiple regex are separated by \\n (which will be shown as newline on the GUI)
             "\""
