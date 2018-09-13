@@ -102,9 +102,7 @@ node('aSingleNodeShouldAllRunOnTheSameNode') {
                 doIfCommandIs("release") {
                     env.JAVA_HOME="${tool 'jdk8'}"
                     env.PATH="${env.JAVA_HOME}/bin:${env.PATH}"
-                    sh "ls -la $m2/../"
                     sh "'$mvnHome/bin/mvn' versions:set -DnewVersion=${params.releaseVersion} -Dmaven.repo.local=$m2"
-                    sh "ls -la $m2/../"
                     sh "'$mvnHome/bin/mvn' clean install" +
                         " -Dmaven.repo.local=$m2"
                 }
