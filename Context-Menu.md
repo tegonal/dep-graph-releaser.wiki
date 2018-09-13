@@ -24,7 +24,7 @@ There might be cases where a command fails (or at least it seems so) even though
 In all those cases it would be ugly if we had to re-trigger the job again. It might even be impossible or catastrophic to do so (e.g. we already shipped a release in a continuous delivery scenario). But relax... in such cases you can just set the command to Succeeded and carry on with the process (click on re-trigger in the [[Menu Bar|Menu Bar]] afterwards) as if the command succeeded from the very beginning. 
 
 ### Only Update a Version
-Say you did a release manually (for whatever reason, we suggest to use dep-graph-releaser though 😉) but do not want to update and release all the dependent projects manually as well. You can use dep-graph-releaser to do this job for you:
+Say you did a release manually (for whatever reason, we suggest to use dep-graph-releaser though :wink:) but do not want to update and release all the dependent projects manually as well. You can use dep-graph-releaser to do this job for you:
 1. Create the pipeline for the corresponding project
 2. Make sure the version of the root project is correct
 3. Set its release command to succeeded.
@@ -43,7 +43,7 @@ Let's say you have started a release and some project fails due to some breaking
 ## Re-Trigger Command immediately
 This functionality lets you re-trigger a command before the whole process as such has ended. 
 
-Let's say you have a bigger pipeline, e.g. 50 - 100 projects. You might be tempted to have a look a the pipeline from time to time to see its current state (we might [introduce push notifications](https://github.com/loewenfels/dep-graph-releaser/issues/58), 👍 the issue if you like the idea). Say the Jenkins job behind the command failed because of a misconfiguration in the Jenkins job. You are able to fix the misconfiguration quickly. In such a situation it would be a pity if you had to wait until the whole process has ended. But you don't, you can use this functionality to re-trigger the failed command immediately.
+Let's say you have a bigger pipeline, e.g. 50 - 100 projects. You might be tempted to have a look a the pipeline from time to time to see its current state (we might [introduce push notifications](https://github.com/loewenfels/dep-graph-releaser/issues/58), :+1: the issue if you like the idea). Say the Jenkins job behind the command failed because of a misconfiguration in the Jenkins job. You are able to fix the misconfiguration quickly. In such a situation it would be a pity if you had to wait until the whole process has ended. But you don't, you can use this functionality to re-trigger the failed command immediately.
 
 ## Set Command to Succeeded and Continue
 This functionality connects [Set Command to Succeeded](#set-command-to-succeeded) with [Re-Trigger Command immediately](#re-trigger-command-immediately). It lets you set a failed command to succeeded and immediately continues with dependent commands. 
