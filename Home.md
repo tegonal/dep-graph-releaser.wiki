@@ -19,7 +19,7 @@ The following pages shall help you setting up dep-graph-releaser in your environ
 - [[Jenkins Server|Jenkins Server]]
 - [[Known Limitations|Known Limitations]]
 
-Have a look at [[Pipeline|Pipeline]] and [[Menu Bar|Menu Bar]] to get to know the functionalities dep-graph-releaser provides.
+Have a look at [[Pipeline|Pipeline]], [[Menu Bar|Menu Bar]] and [[Context Menu|Context Menu]] to get to know the functionalities dep-graph-releaser provides.
 
 # License
 Dependent Graph Releaser is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12).
