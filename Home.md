@@ -23,3 +23,6 @@ Have a look at [[Pipeline|Pipeline]] and [[Menu Bar|Menu Bar]] to get to know th
 
 # License
 Dependent Graph Releaser is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12).
+
+# Contributors
+See table in [README](https://github.com/loewenfels/dep-graph-releaser#contributors)
