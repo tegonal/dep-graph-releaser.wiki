@@ -30,6 +30,7 @@ properties([parameters([
 	string(name: 'pathToProject', description: 'The path to the project, e.g. nil/elm-transformer<br/>'),
 	booleanParam(name: 'skipCheckout', defaultValue: true, description: 'Skips checkout of the project if checked. Otherwise it makes a checkout and a hard-reset afterwards'),
 	string(name: 'releaseId', description: 'Identifies the dry-run process as a whole'),
+        string(name: 'releaseVersion', description: 'The release version of this artifact - only used for the command release'),
 	string(name: 'groupId', description: 'The maven groupId of the dependency - only used for the command update'),
 	string(name: 'artifactId', description: 'The maven artifactId of the dependency - only used for the command update'),
 	string(name: 'newVersion', description: 'The new version of the dependency - only used for the command update'),
