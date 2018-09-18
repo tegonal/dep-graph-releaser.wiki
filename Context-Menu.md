@@ -49,3 +49,6 @@ Let's say you have a bigger pipeline, e.g. 50 - 100 projects. You might be tempt
 This functionality connects [Set Command to Succeeded](#set-command-to-succeeded) with [Re-Trigger Command immediately](#re-trigger-command-immediately). It lets you set a failed command to succeeded and immediately continues with dependent commands. 
 
 So the scenario for its usage is similar to the one described in [Re-Trigger Command immediately](#re-trigger-command-immediately). Say you have a big pipeline, one command fails due to an out-of-memory at the end of a jenkins job (meaning all steps were carried out successfully). In such a situation you can use this functionality.
+
+## Re-Poll Command
+This functionality is useful if a command fails due to a timeout. As usual you can click on the command to navigate to the console of the corresponding jenkins job. In case you see that the job is still running correctly (is not a zombie or such), then it makes sense to re-poll the command. This means now new job is triggered but we give the existing job more time to complete.
