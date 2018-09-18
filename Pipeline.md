@@ -38,7 +38,7 @@ Luckily for you, the pipeline supports retriggering commands. This means you can
  
 Two projects failed, dgr-5 and dgr-2. Nonetheless, it continued executing commands of dgr-1 which are not affected by these failures.
 Notice that the vertical bar lines are a visual help in case you have to release manually (for whatever reason). 
-In such a case we recommend that use the pipeline as release plan and release one project after another where you can release projects in the same column in parallel.
+In such a case we recommend that you use the pipeline as release plan and release one project after another where you can release projects in the same column in parallel.
 The pipeline as such is way more efficient and triggers commands as soon as a dependency is released.
 As an example, updating the dependency _dgr-3-b_ in the project drg-1 is done as soon as dgr-3 is released and does not wait until dgr-2 is released.
 
