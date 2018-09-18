@@ -21,6 +21,13 @@ The following pages shall help you setting up dep-graph-releaser in your environ
 
 Have a look at [[Pipeline|Pipeline]], [[Menu Bar|Menu Bar]] and [[Context Menu|Context Menu]] to get to know the functionalities dep-graph-releaser provides.
 
+# Key Features
+- Release pipeline based on dependencies (no need to adopt your pipeline if a dependency changes)
+- Dry Run included
+- The flexible process design lets you use Dependent Graph Releaser as supportive tool which does not constrict you.
+- Interact with the process to fix failing releases before the release process as a whole has ended.
+- Integration of multiple Jenkins instances possible (e.g. eases the migration from Jenkins 1.x to 2.x)
+
 # License
 Dependent Graph Releaser is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12).
 
