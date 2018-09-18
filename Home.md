@@ -28,6 +28,8 @@ Have a look at [[Pipeline|Pipeline]], [[Menu Bar|Menu Bar]] and [[Context Menu|C
 - Interact with the process to fix failing releases before the release process as a whole has ended.
 - Integration of multiple Jenkins instances possible (e.g. eases the migration from Jenkins 1.x to 2.x)
 
+**Visit** the [online example](https://loewenfels.github.io/dep-graph-releaser/#./release.json) to get a first impression.
+
 # License
 Dependent Graph Releaser is licensed under [EUPL 1.2](https://joinup.ec.europa.eu/collection/eupl/eupl-text-11-12).
 
