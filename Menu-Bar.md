@@ -37,6 +37,6 @@ Clicking on this button will open up a dialog which shows a list of dependent pr
 Opens the settings where you can configure different things such as the `commitPrefix` or the `regexParams`.
 
 # Start Over
-This button only appears if a process (dry run, release or exploration) has ended. Typically you use when you carried out a dry run, it was successful and now you would like to start a release.
+This button only appears if a process (dry run, release or exploration) has ended. Typically you use it when you carried out a dry run, it was successful and now you would like to start a release.
 Clicking this button more or less resets the pipeline to the state before you started the process. Or in other words, it resets succeeded commands to their previous state, allows you to modify fields and deactivate commands and of course, the buttons to start a new process are available again.
 
