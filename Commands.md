@@ -30,7 +30,6 @@ The following subsections show the necessary steps for each method.
 # List of commands
 As described in the [Set Up](#set-up) section you can use the `man` command to get a list of available commands, the documentation is there and is not repeated here on purpose - alternatively you can look into the source code directly. Following the links of the commands:
 - [dependents](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/DependentProjects.kt)
-- [html](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Html.kt)
 - [json](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/Json.kt)
 - [releasable](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/PrintReleasableProjects.kt)
 - [update](https://github.com/loewenfels/dep-graph-releaser/blob/master/dep-graph-releaser-runner/src/main/kotlin/ch/loewenfels/depgraph/runner/commands/UpdateDependency.kt)
