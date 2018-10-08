@@ -33,6 +33,9 @@ Clicking on this button will open up a dialog which shows a list of git clone co
 ## List Dependent Projects
 Clicking on this button will open up a dialog which shows a list of dependent projects. The root project, submodules and explicitly excluded projects are not shown in the list (explaination about exclusion is given above under [Download Eclipse Psf-File](#download-eclipse-psf-file)).
 
+## Download Changelog CSV (for Excel)
+Clicking on one of this button will download a CSV file containing the release plan. Use _Download Changelog CSV for Excel_ if you intend to open the CSV in Excel, it will wrap versions into `=".."` so that Excel does not convert versions to dates.
+
 # Settings
 Opens the settings where you can configure different things such as the `commitPrefix` or the `regexParams`.
 
