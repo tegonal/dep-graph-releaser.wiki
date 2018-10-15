@@ -81,6 +81,52 @@ node('aSingleNodeShouldAllRunOnTheSameNode') {
         dir("./${params.pathToProject}") {
             def mvnHome = tool 'maven-3.5'
             
+            stage('releasable') {
+                //TODO can be simplified once 3.0.0-M3 is released
+                //see https://github.com/apache/maven-enforcer/pull/36
+                def profile = """
+                <profile>
+                    <id>dgr-dry-run</id>
+                    <build>
+                        <plugins>
+                            <plugin>
+                                <groupId>org.apache.maven.plugins</groupId>
+                                <artifactId>maven-enforcer-plugin</artifactId>
+                                <version>3.0.0-M2</version>
+                                <executions>
+                                  <execution>
+                                    <id>default-cli</id>
+                                    <goals>
+                                      <goal>enforce</goal>
+                                    </goals>
+                                    <configuration>
+                                      <rules>
+                                        <requireReleaseDeps>
+                                          <message>No Snapshots Allowed!</message>
+                                        </requireReleaseDeps>
+                                      </rules>
+                                      <fail>true</fail>
+                                    </configuration>
+                                  </execution>
+                                </executions>
+                            </plugin>
+                        </plugins>
+                    </build>
+                </profile>
+                """.stripIndent().replace("\n", "\\n")
+                sh "cp ./pom.xml ./pom-dry-run.xml"
+                sh """if grep -q '</profiles>' ./pom-dry-run.xml ; then 
+                    sed -i 's#</profiles>#${profile}</profiles>#g' ./pom-dry-run.xml
+                else
+                    sed -i 's#</project>#<profiles>${profile}</profiles></project>#g' ./pom-dry-run.xml
+                fi
+                """
+                
+                sh "'$mvnHome/bin/mvn' -Pdgr-dry-run enforcer:enforce" +
+                    " -f=./pom-dry-run.xml" +
+                    " -Dmaven.repo.local=$m2"
+            }
+
             stage('update') {
                 doIfCommandIs("update") {
                     sh "ls -la $m2/../"
