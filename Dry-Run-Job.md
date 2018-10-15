@@ -169,3 +169,6 @@ String determineRepo(String pathToProject) {
     return "$prefix/$name"
 }
 ```
+
+## Troubleshooting
+In case a dependency cannot be found, it might be necessary to force an update, this can be achieved with the `-U` option for maven
