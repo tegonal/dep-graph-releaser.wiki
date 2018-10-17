@@ -47,7 +47,15 @@ node('dgr') {
     def host = "https://${getJenkinsMaster()}"
     
     stage('checkout') {
-       //TODO checkout projects from your repo
+       if (!params.skipCheckout) {
+            echo "clean workspace, delete all content"
+            sh "find * -maxdepth 0 -exec rm -r {} \\; 2> /dev/null || true"
+            def consumers = (0..<repoGroups.size()).toList().collectEntries{["consumer $it" : consumer(repoGroups[it])]}
+            parallel([failFast: true] + consumers)
+        } else {
+            echo "skipCheckout was checked, skipping checkout."
+            currentBuild.displayName = currentBuild.displayName + " skipCheckout"
+        }
     }
     
     stage('fetch pom-runner') {
