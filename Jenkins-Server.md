@@ -48,7 +48,7 @@ The jobs shown here in this wiki make use of at least the following plugins:
 
 You don't have to use those but then obviously you have to adapt the jobs.
 
-6. Create different Jenkins Jobs
+7. Create different Jenkins Jobs
     We need several jobs to integrate dep-graph-releaser with Jenkins. They are described on separate pages:
     - [[Analyse Job|Analyse Job]]
     - [[Publish Job|Publish Job]]
