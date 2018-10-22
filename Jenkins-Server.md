@@ -40,6 +40,14 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
      - Access-Control-Expose-Headers: Location
      - Access-Control-Max-Age: 999
 
+6. Install Plugins
+The jobs shown here in this wiki make use of at least the following plugins:
+- [Badge](https://plugins.jenkins.io/badge)
+- [Environment Injector](https://plugins.jenkins.io/envinject)
+- [Pipline Declarative](https://plugins.jenkins.io/pipeline-model-definition)
+
+You don't have to use those but then obviously you have to adapt the jobs.
+
 6. Create different Jenkins Jobs
     We need several jobs to integrate dep-graph-releaser with Jenkins. They are described on separate pages:
     - [[Analyse Job|Analyse Job]]
