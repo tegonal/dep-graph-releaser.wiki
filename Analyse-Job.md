@@ -93,9 +93,9 @@ node('dgr') {
                         "\"" + 
     		" -DdisableRegex=\"${params.disableReleaseFor}\"" + 
     		" -DjobMapping=\"$jobMapping\"" +
-            " -buildWithParamJobs=\"com.example:.*#maven#releaseVersion;nextDevVersion;additionalParams"+
-                "\ncom.example.test:.*#query#relVersion;devVersion" + //multiple regex are separated by \\n (which will be shown as newline on the GUI)
-            "\""
+    		" -DbuildWithParamJobs=\"com.example:.*#maven#releaseVersion;nextDevVersion;additionalParams"+
+    		    "\ncom.example.test:.*#query#relVersion;devVersion" + //multiple regex are separated by \\n (which will be shown as newline on the GUI)
+    		"\""
     }
     
     stage('link') {
