@@ -48,7 +48,44 @@ The jobs shown here in this wiki make use of at least the following plugins:
 
 You don't have to use those but then obviously you have to adapt the jobs.
 
-7. Create different Jenkins Jobs
+7. Set up maven repository
+Next to install maven as tool (we used `maven-3.5` as tool name, in case you use another name, then adopt job templates), you need to set up remote repositories so that dependent-graph-releaser can be downloaded:
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<settings xsi:schemaLocation='http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd'
+          xmlns='http://maven.apache.org/SETTINGS/1.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    
+    <profiles>
+        <profile>
+            <id>bintray</id>
+            <repositories>
+                <repository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>central</id>
+                    <name>bintray</name>
+                    <url>https://jcenter.bintray.com</url>
+                </repository>
+                <repository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>bintray-robstoll-copies</id>
+                    <name>bintray</name>
+                    <url>https://dl.bintray.com/robstoll/copies</url>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile>bintray</activeProfile>
+    </activeProfiles>
+</settings>
+```
+
+
+8. Create different Jenkins Jobs
     We need several jobs to integrate dep-graph-releaser with Jenkins. They are described on separate pages:
     - [[Analyse Job|Analyse Job]]
     - [[Publish Job|Publish Job]]
