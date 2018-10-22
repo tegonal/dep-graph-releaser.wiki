@@ -19,7 +19,7 @@ Following an excerpt of the pipeline script we are using (notice that we assume 
 //We use roughly the following parameters but do not keep them in the script because the list of artifactIdGroup id is a bit big
 /*
 properties([parameters([
-    choice(name: 'artifactAndGroupId', choices: ['a list with projects we want to release see dgr-command releasable'], description: 'the content of the release.json file to publish'),
+    choice(name: 'artifactAndGroupId', choices: ['a list with projects we want to release see dgr-command releasable'], description: 'root projects which shall be released'),
 	booleanParam(name: 'skipCheckout', defaultValue: true, description: 'If checked we are not going to chekout projects (makes sense if you just want to see dependencies or if you have just checked out projects in the last build)'),
 	string(name: 'disableReleaseFor', defaultValue: '.*disableReleaseCommandForMatchingProjects', description: 'Regex which specifies which projects should not be released (and are thus disabled)'),
         //not sure if the following works, on the GUI it is called Validating String Parameter
