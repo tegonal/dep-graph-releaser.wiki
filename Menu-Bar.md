@@ -16,7 +16,7 @@ The button _Start Release_ triggers the root project (the left outer most one) a
 The button _Explore Release order_ is mainly here to simulate akward situations but you can use it to see how the pipeline is potentially worked off without triggering any jobs.
 
 You can make a job fail on purpose if you want. Open up the Developer Console (F12 in most browsers) and type in 
-`window['dep-graph-releaser-gui'].failAfterStep=5` and hit Enter. The 5th command which is triggered will now fail.
+`window['dep-graph-releaser-gui'].failAfterSteps=5` and hit Enter. The 5th command which is triggered will now fail.
 You have further options which you can explore by using `window['dep-graph-releaser-gui'].options()`. For instance, you can turn the simulation into a step by step process by setting `window['dep-graph-releaser-gui'].stepWise=true`.
 
 # Tools
