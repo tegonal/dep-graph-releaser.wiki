@@ -48,7 +48,10 @@ The jobs shown here in this wiki make use of at least the following plugins:
 
 You don't have to use those but then obviously you have to adapt the jobs.
 
-7. Set up maven repository
+7. Anonymous Read Access
+The jobs always fetch the jenkins.pom we deployed in step 2. above to call Main with a corresponding command. In case you have not set up anonymous read access, then `curl` call will fail with 403. Either you enable anonymous read access or you have to provide authentication to `curl` (e.g. by using an auth token)
+
+8. Set up maven repository
 Next to install maven as tool (we used `maven-3.5` as tool name, in case you use another name, then adopt job templates), you need to set up remote repositories so that dependent-graph-releaser can be downloaded:
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -84,10 +87,14 @@ Next to install maven as tool (we used `maven-3.5` as tool name, in case you use
 </settings>
 ```
 
-
 8. Create different Jenkins Jobs
     We need several jobs to integrate dep-graph-releaser with Jenkins. They are described on separate pages:
     - [[Analyse Job|Analyse Job]]
     - [[Publish Job|Publish Job]]
     - [[Update Job|Update Job]]
     - [[Dry Run Job|Dry Run Job]]
+
+# Troubleshooting
+
+## Script Approval 
+job's call methods which are normally not allowed in a sandbox environment which means, if you keep it in the sandbox (recommended) then you need to approve some calls (Jenkins -> Manage Jenkins -> In Process Script Approval
