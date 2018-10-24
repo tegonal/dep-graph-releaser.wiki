@@ -43,8 +43,8 @@ The following guide shows how you can integrate dep-graph-releaser with your Jen
 6. Install Plugins
 The jobs shown here in this wiki make use of at least the following plugins:
 - [Badge](https://plugins.jenkins.io/badge)
-- [Environment Injector](https://plugins.jenkins.io/envinject)
 - [Pipline Declarative](https://plugins.jenkins.io/pipeline-model-definition)
+- [Extended Choice Parameter Plugin](https://plugins.jenkins.io/extended-choice-parameter)
 
 You don't have to use those but then obviously you have to adapt the jobs.
 
