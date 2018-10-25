@@ -6,6 +6,7 @@ All of the limitations have in common that they do not bother us. And since we o
 All of them have low priority though:
 - version managed in a property which itself refers to a property: `<properties><a>${b}</a><b>1.0.0</b></properties>`.
 - version which is partly static and partly a property: `<version>1.0.0-${BUILD_NUMBER}</version>`.
+- version which consists more than one property: `<version>$version$versionSuffix</version>`
 - version managed in a property which is defined elsewhere and there it is not used in a dependency  
   ℹ️ see [workaround to update properties](#workaround) as a way to solve this issue
 - groupId or artifactId which are built up by properties: `<artifactId>myLib${myLib.major}</artifactId>`
