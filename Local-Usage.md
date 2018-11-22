@@ -5,9 +5,9 @@ You have to clone the repo in order to use dep-graph-releaser locally.
 
 Add the projects you want to analyse to the folder `repos` (in the root of the project directory) and run the following gradle command from the root project folder (we use `gr` instead of `gradlew`):
 ````
-gr html -PmvnIds=group.id1:artifact.id1;group.id2:artifact.id2
+gr html -PmvnIds=group.id:artifact.id
 ````
-This creates a `release.json` and a `index.html` in the folder `rootFolder/build/html`. 
+This creates a `release.json` and a `index.html` in the folder `rootFolder/build/html` for the project `group.id1:artifact.id1` as root project. In case you have more than one (independent) root project, then you can append them to `mvnIds` by separating them with `;`. For instance, `mvnIds=group.id1:artifact.id1;group.id2:artifact.id2`
 
 ℹ️ Notice, the task is clever and does not regenerate the html if nothing has changed in the code 
 (the gradle task is mainly there to ease development, 
