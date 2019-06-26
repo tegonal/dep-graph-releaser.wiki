@@ -78,8 +78,7 @@ node('dgr') {
                 /.stripIndent()
 
     	sh "'$mvnHome/bin/mvn' -f=jenkins.pom exec:java@json" +
-    		" -DgId=$groupId" +
-    		" -DaId=$artifactId" +
+    		" -DmvnIds=$groupId:$artifactId" +
     		" -Ddir=./" +
     		" -Djson=./release-${BUILD_NUMBER}.json" +
     		" -DupdateDependencyJob=dgr-updater" +
